@@ -23,4 +23,4 @@ For the latest version please use following dependency:
 ## Tutorial
 
 Please check following examples:
-- [Quick Start](https://github.com/jan-komrska/minuteflow/wiki/QuickStart)
+- [Quick Start](https://github.com/jan-komrska/casecore/wiki/QuickStart)
