@@ -93,8 +93,11 @@ public class Application {
     @Bean
     public CommandLineRunner commandLineRunner() {
         return args -> {
-            PersonCase caesar = useCaseManager.saveUseCase(new PersonCase(null, "Caesar", EmperorFlow.class));
-            PersonCase charlemagne = useCaseManager.saveUseCase(new PersonCase(null, "Charlemagne", KingFlow.class));
+            PersonCase caesar = new PersonCase(null, "Caesar", EmperorFlow.class);
+            PersonCase charlemagne = new PersonCase(null, "Charlemagne", KingFlow.class);
+            //
+            caesar = useCaseManager.saveUseCase(caesar);
+            charlemagne = useCaseManager.saveUseCase(charlemagne);
             //
             personFlow.greeting("Caesar");
             personFlow.greeting("Charlemagne");
