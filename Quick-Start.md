@@ -1,14 +1,13 @@
 In this example we will create a set of services, which will send
 a personalized greeting to the specified person.
 
-You can aslo check sources in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
+You can also check sources in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
 # Contract
 
 First we will create *PersonFlow* contract. Contract is basically an extension point  
-(it should be annotated by *@ContractRef*). Please also check annotation *@KeyRef*.  
-It specifies, which parameter and which key will be used by *casecore* library  
-to find the assigned case.
+(it should be annotated by *@ContractRef*). Please also check annotation *@KeyRef*,  
+which specifies the parameter and the key, which will be used to find the assigned case.
 
 ```
 @ContractRef
@@ -19,9 +18,8 @@ public interface PersonFlow {
 
 # Service
 
-Then we will create two services, which implements *PersonFlow* contract.  
-These services are managed by *casecore* library and the should be is excluded  
-from autowiring. These services should be annotated by *@ImplementationRef*.
+Then we will create two services, which implements *PersonFlow* contract. These services  
+should be annotated by *@ImplementationRef* and they will be excluded from autowiring. 
 
 ```
 @Slf4j
@@ -45,11 +43,10 @@ public class KingFlow implements PersonFlow {
 
 # Case
 
-After that we will create *PersonCase*. The case is persistent entity, which is managed  
-by *casecore* library. The case contains:
+After that we will create *PersonCase*. The case is persistent entity, which contains:
 - parameters
-- keys (the key is used to identify the case)
-- services (the service is implemented contract)
+- keys (used to identify the case)
+- services
 
 ```
 @AllArgsConstructor
@@ -70,7 +67,7 @@ public class PersonCase {
 
 # Application
 
-Finally we will implement *spring-boot* application.
+Finally we will declare *spring-boot* application.
 
 ```
 @Import(CoreCaseConfiguration.class)
@@ -109,4 +106,19 @@ public class Application {
         };
     }
 }
+```
+
+and in *application.properties* we will setup connection to database:
+```
+# Log Patterns
+logging.pattern.console= %d{HH:mm:ss} [%10.10thread][%-5level] %msg%n
+
+# Database Connection
+spring.datasource.url=jdbc:mariadb://localhost:3306/corecasedb?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=123456
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+
+# Database Migration
+spring.jpa.generate-ddl=true
 ```
