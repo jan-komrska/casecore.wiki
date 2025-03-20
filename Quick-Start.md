@@ -1,4 +1,13 @@
-# CaseCore
+In this example we will create a simple service, which will send
+personalized greeting to the specified person.
 
-*CaseCore* is a small *spring-boot* extension for development of long-running processes and workflows.  
-It was developed on top of Java 17, Spring-Boot 3.0.13.
+# Contract
+
+First we will create *PersonFlow* contract (interface):
+```
+@ContractRef
+public interface PersonFlow {
+    public void greeting(@KeyRef("person.name") String name);
+}
+```
+
