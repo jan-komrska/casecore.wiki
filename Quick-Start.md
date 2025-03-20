@@ -1,7 +1,7 @@
 In this example we will create a set of services, which will send
 a personalized greeting to the specified person.
 
-You can also check sources in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
+More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
 # Contract
 
@@ -67,7 +67,7 @@ public class PersonCase {
 
 # Application
 
-Finally we will declare *spring-boot* application.
+And finally we will create *spring-boot* application.
 
 ```
 @Import(CoreCaseConfiguration.class)
