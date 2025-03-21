@@ -87,7 +87,7 @@ And finally we will create *spring-boot* application. The application should *@I
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
 
 In the application we will create two *personCases* and then we will send them a greeting using their name.  
-The application will automatically find the related case and base on the case, it will use the proper implementation.
+The application will automatically find the related case and based on the case, it will use the proper implementation.
 
 ```
 @Import(CoreCaseConfiguration.class)
