@@ -43,10 +43,9 @@ public class KingFlow implements PersonFlow {
 
 # Case
 
-After that we will create *PersonCase*. The case is persistent entity. In addition  
-to standard parameters it can contain keys and services. Keys are used to identify  
-the case (parameters with annotation *@KeyRef*). Services specify, which implementation  
-of the contract is used by the case (parameters with annotation *@ServiceRef*).
+After that we will create *PersonCase*. The case is persistent entity. In addition to standard parameters  
+it can contain keys and services. Keys are used to identify the case (parameters with annotation *@KeyRef*).  
+Services specify, which implementation of the contract is used by the case (parameters with annotation *@ServiceRef*).
 
 ```
 @AllArgsConstructor
@@ -111,17 +110,14 @@ public class Application {
     @Bean
     public CommandLineRunner commandLineRunner() {
         return args -> {
-            PersonCase caesar = new PersonCase(null, "Caesar", EmperorFlow.class);
-            PersonCase charlemagne = new PersonCase(null, "Charlemagne", KingFlow.class);
-            //
-            caesar = useCaseManager.saveUseCase(caesar);
-            charlemagne = useCaseManager.saveUseCase(charlemagne);
+            PersonCase caesar = useCaseManager.saveUseCase(new PersonCase(null, "Caesar", EmperorFlow.class));
+            PersonCase charles = useCaseManager.saveUseCase(new PersonCase(null, "Charles IV", KingFlow.class));
             //
             personFlow.greeting("Caesar");
-            personFlow.greeting("Charlemagne");
+            personFlow.greeting("Charles");
             //
             useCaseManager.deleteUseCase(caesar);
-            useCaseManager.deleteUseCase(charlemagne);
+            useCaseManager.deleteUseCase(charles);
             //
             applicationContext.close();
         };
