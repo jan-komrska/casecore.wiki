@@ -43,11 +43,10 @@ public class KingFlow implements PersonFlow {
 
 # Case
 
-After that we will create *PersonCase*. The case is persistent entity.  
-In addition to standard parameters it can contain keys and services.  
-Keys are used to identify the case (parameters with annotation *@KeyRef*).  
-Services specify, which implementation of the contract is used by the case  
-(parameters with annotation *@ServiceRef*).
+After that we will create *PersonCase*. The case is persistent entity. In addition  
+to standard parameters it can contain keys and services. Keys are used to identify  
+the case (parameters with annotation *@KeyRef*). Services specify, which implementation  
+of the contract is used by the case (parameters with annotation *@ServiceRef*).
 
 ```
 @AllArgsConstructor
