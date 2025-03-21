@@ -43,10 +43,10 @@ public class KingFlow implements PersonFlow {
 
 # Case
 
-After that we will create *PersonCase*. The case is persistent entity, which contains:
-- parameters
-- keys (used to identify the case)
-- services
+After that we will create *PersonCase*. The case is persistent entity.
+In addition to standard parameters it can contain keys and services.  
+*@KeyRef* parameters are used to identify the case.  
+*@ServiceRef* parameters specifies, which service implement the contract for the case.
 
 ```
 @AllArgsConstructor
@@ -61,8 +61,26 @@ public class PersonCase {
     private String name;
 
     @ServiceRef(PersonFlow.class)
-    private Class<? extends PersonFlow> service;
+    private Class<? extends PersonFlow> flow;
 }
+```
+
+# Configuration
+In *application.properties* we will setup connection to database and we will also specify,  
+that *spring-boot* should automatically create a database schema:
+
+```
+# Log Patterns
+logging.pattern.console= %d{HH:mm:ss} [%10.10thread][%-5level] %msg%n
+
+# Database Connection
+spring.datasource.url=jdbc:mariadb://localhost:3306/corecasedb?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=123456
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+
+# Database Migration
+spring.jpa.generate-ddl=true
 ```
 
 # Application
@@ -109,19 +127,4 @@ public class Application {
         };
     }
 }
-```
-
-and in *application.properties* we will setup connection to database:
-```
-# Log Patterns
-logging.pattern.console= %d{HH:mm:ss} [%10.10thread][%-5level] %msg%n
-
-# Database Connection
-spring.datasource.url=jdbc:mariadb://localhost:3306/corecasedb?createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=123456
-spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
-
-# Database Migration
-spring.jpa.generate-ddl=true
 ```
