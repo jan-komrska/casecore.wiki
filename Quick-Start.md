@@ -84,7 +84,7 @@ spring.jpa.generate-ddl=true
 
 # Application
 
-And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*
+And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
 
 In the application we will create two *personCases* and then we will send them a greeting using their name.  
