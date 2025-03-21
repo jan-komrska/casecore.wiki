@@ -66,7 +66,7 @@ public class PersonCase {
 
 # Configuration
 In *application.properties* we will setup connection to database and we will also specify,  
-that *spring-boot* should automatically create a database schema:
+that *spring-boot* should automatically create the database schema:
 
 ```
 # Log Patterns
@@ -84,7 +84,9 @@ spring.jpa.generate-ddl=true
 
 # Application
 
-And finally we will create *spring-boot* application.
+And finally we will create *spring-boot* application. In the application we will create two persons  
+and then we will send them a greeting using their name. *CaseCore* library will automatically find  
+the related case and based on the case, it will use the proper implementation.
 
 ```
 @Import(CoreCaseConfiguration.class)
