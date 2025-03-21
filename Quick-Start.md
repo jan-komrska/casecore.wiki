@@ -117,7 +117,7 @@ public class Application {
             PersonCase charles = useCaseManager.saveUseCase(new PersonCase(null, "Charles IV", KingFlow.class));
             //
             personFlow.greeting("Caesar");
-            personFlow.greeting("Charles");
+            personFlow.greeting("Charles IV");
             //
             useCaseManager.deleteUseCase(caesar);
             useCaseManager.deleteUseCase(charles);
