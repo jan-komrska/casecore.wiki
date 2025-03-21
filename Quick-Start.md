@@ -1,4 +1,4 @@
-In this *"Hello World"* example we will create a set of services to send a personalized greeting to the specified person.
+In this *"Hello World"* example we will create a set of services to use a proper greeting for the specified person.
 
 More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
