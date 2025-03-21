@@ -84,7 +84,7 @@ spring.jpa.generate-ddl=true
 
 # Application
 
-And finally we will create *spring-boot* application. In the application we will create two persons  
+And finally we will create *spring-boot* application. In the application we will create two *personCases*  
 and then we will send them a greeting using their name. *CaseCore* library will automatically find  
 the related case and based on the case, it will use the proper implementation.
 
