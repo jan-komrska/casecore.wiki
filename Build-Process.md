@@ -45,11 +45,11 @@ public interface BuildFlow {
 
 # Case
 
-Then we will create *BuildCase*. It will contain following attributes:
-- caseId: internal id of the case
-- closed: information, if case was closed
-- projectId: id of project, which should be build
-- flow: the service assigned to the case
+Then we will create *BuildCase* with following attributes:
+- *caseId*: internal id of the case
+- *closed*: information, if case was closed
+- *projectId*: id of project, which should be build
+- *flow*: the service assigned to the case
 
 ```
 @Getter
