@@ -72,8 +72,8 @@ public class BuildCase {
 # Service
 
 Then we will create *BuildFlowImpl* service (annotated by *@ImplementationRef*), which implements *BuildFlow* contract.  
-The implementation will follow the scenario, which was described above. Additionally in methods *packageProject* and *deployProject*  
-we will simulate the exception during the first execution of the action.
+The service will implement the scenario described above. Additionally we will simulate the exception during the first  
+execution of the action (see methods *packageProject* and *deployProject*). The actions should be automatically retried.
 
 ```
 @Slf4j
