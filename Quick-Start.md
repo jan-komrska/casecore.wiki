@@ -21,6 +21,11 @@ Then we will create *PersonCase*. The case is persistent entity. In addition to 
 keys and services. Keys are used to identify the case (annotation *@KeyRef*). Services specify, which implementation  
 of the contract is used by the case (annotation *@ServiceRef*).
 
+*PersonCase* will have following attributes:
+- *caseId*: &nbsp;&nbsp;internal id of the case
+- *name*: &nbsp;&nbsp;name of the person
+- *flow*: &nbsp;&nbsp;the service assigned to the case
+
 ```
 @AllArgsConstructor
 @Getter
