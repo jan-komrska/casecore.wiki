@@ -24,5 +24,5 @@ For the latest version please use following dependency:
 
 Please check following examples:
 - [Hello World](https://github.com/jan-komrska/casecore/wiki/Quick-Start)
-- [Build Process With Retry Management](https://github.com/jan-komrska/casecore/wiki/Simple-Process)
+- [Build Process With Retry Management](https://github.com/jan-komrska/casecore/wiki/Build-Process)
 - [Orchestration Of Services](https://github.com/jan-komrska/casecore/wiki/Orchestration)
