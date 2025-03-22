@@ -20,8 +20,14 @@ Main flow:
   it will notify the *flow* using the callback (*pageReviewed*)
 - finally the *flow* is finished and it can be closed
 
-# UploadService
+# UploadService (Mock)
 First we will create *UploadService* together with *UploadServiceCallback*.
+
+*UploadService* will be standard *spring-boot* service, which will accept the request  
+and after some delay it will invoke the callback.
+
+*UploadServiceCallback* will be contract (annotated by *@ContractRef*). It will dispatch  
+any incoming request to the case based on pageUrl (see annotation *@KeyRef*).
 
 ```
 @ContractRef
@@ -53,7 +59,8 @@ public class UploadService {
 ```
 
 # ReviewService
-Then we will create *ReviewService* together with *ReviewServiceCallback*.
+Then we will create *ReviewService* together with *ReviewServiceCallback*.  
+The design will be similar to *UploadService(Callback).*
 
 ```
 @ContractRef
