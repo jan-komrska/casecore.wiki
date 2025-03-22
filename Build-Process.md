@@ -14,10 +14,13 @@ Main flow:
 
 # Contract
 
-First we will create *BuildFlow* contract (it should be annotated by *@ContractRef*).  
+First we will create *BuildFlow* contract (it should be annotated by *@ContractRef*).
+
 Annotation *@MethodRef* specifies that the method should be executed asynchronously  
-and that it should be stored in the database, so it can be retries in case of failure.
-Annotation *@IdRef* specifies, that we will use internal id to find the case.  
+and that it should be stored in the database, so it can be retried in case of failure.
+
+Annotation *@IdRef* specifies, that we will use internal id to find the case.
+
 *ActionContext* parameter contain information about the action:
 - how many times it was already executed
 - the information about the last exception
