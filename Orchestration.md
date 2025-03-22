@@ -208,3 +208,54 @@ spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
 # Database Migration
 spring.jpa.generate-ddl=true
 ```
+
+# Application
+
+And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
+and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
+
+In the application we will create *documentCase(ReviewDocumentFlow)* and then we will send run *documentFlow*.
+
+```
+@Slf4j
+@Import(CoreCaseConfiguration.class)
+@CaseCoreScan("org.minutetask.tstapp")
+@EnableAsync
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+
+    //
+
+    @Lazy
+    @Autowired
+    private Application self;
+
+    @Autowired
+    private ConfigurableApplicationContext applicationContext;
+
+    @Autowired
+    private UseCaseManager useCaseManager;
+
+    @Autowired
+    private DocumentFlow documentFlow;
+
+    @Bean
+    public CommandLineRunner commandLineRunner() {
+        return args -> {
+            DocumentCase reviewCase = new DocumentCase();
+            reviewCase.setDocumentId(1002l);
+            reviewCase.setFlow(ReviewDocumentFlow.class);
+            reviewCase = useCaseManager.saveUseCase(reviewCase);
+            log.info("document case: {}", reviewCase.toString());
+            //
+            documentFlow.run(reviewCase.getCaseId());
+            //
+            Thread.sleep(10000);
+            applicationContext.close();
+        };
+    }
+}
+```
