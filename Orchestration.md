@@ -135,8 +135,8 @@ public class DocumentCase {
 
 # Service
 
-Then we will create *ReviewDocumentFlow* service (annotated by *@ImplementationRef*), which implements *DocumentFlow* contract.  
-The service should implement our scenario.
+Then we will create *ReviewDocumentFlow* service, which implements *DocumentFlow* contract.  
+The service (annotated by *@ImplementationRef*) should implement our scenario.
 
 ```
 @Slf4j
