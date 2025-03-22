@@ -23,6 +23,6 @@ For the latest version please use following dependency:
 ## Tutorial
 
 Please check following examples:
-- ["Hello World"](https://github.com/jan-komrska/casecore/wiki/Quick-Start)
-- [simple build process with retry management](https://github.com/jan-komrska/casecore/wiki/Simple-Process)
-- [orchestration of services for document management](https://github.com/jan-komrska/casecore/wiki/Orchestration)
+- [Hello World](https://github.com/jan-komrska/casecore/wiki/Quick-Start)
+- [Build Process With Retry Management](https://github.com/jan-komrska/casecore/wiki/Simple-Process)
+- [Orchestration Of Services](https://github.com/jan-komrska/casecore/wiki/Orchestration)
