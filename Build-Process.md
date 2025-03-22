@@ -42,3 +42,29 @@ public interface BuildFlow {
     public void deployProject(@IdRef Long caseId, ActionContext actionContext);
 }
 ```
+
+# Case
+
+Then we will create *BuildCase*. It will contain following attributes:
+- caseId: internal id of the case
+- closed: information, if case was closed
+- projectId: id of project, which should be build
+- flow: the service assigned to the case
+
+```
+@Getter
+@Setter
+@ToString
+public class BuildCase {
+    @IdRef
+    private Long caseId;
+
+    @ClosedRef
+    private boolean closed;
+
+    private Long projectId;
+
+    @ServiceRef(BuildFlow.class)
+    private Class<? extends BuildFlow> flow;
+}
+```
