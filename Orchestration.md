@@ -1,5 +1,5 @@
-In this example we will create a simple process to review the document.
-The process will orchestrate two miro-services (*UploadService* and *ReviewService*).
+In this example we will create a simple process to review the document.  
+The process will orchestrate two micro-services (*UploadService* and *ReviewService*).
 
 More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
