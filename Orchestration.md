@@ -27,7 +27,7 @@ First we will create *UploadService* together with *UploadServiceCallback*.
 and after some delay it will invoke the callback.
 
 *UploadServiceCallback* will be contract (annotated by *@ContractRef*). It will dispatch  
-any incoming request to the case based on pageUrl (see annotation *@KeyRef*).
+any incoming request to the proper case based on *pageUrl* (see annotation *@KeyRef*).
 
 ```
 @ContractRef
@@ -58,7 +58,7 @@ public class UploadService {
 }
 ```
 
-# ReviewService
+# ReviewService (Mock)
 Then we will create *ReviewService* together with *ReviewServiceCallback*.  
 The design will be similar to *UploadService(Callback).*
 
