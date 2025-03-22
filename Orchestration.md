@@ -132,3 +132,79 @@ public class DocumentCase {
     private Class<? extends DocumentFlow> flow;
 }
 ```
+
+# Service
+
+Then we will create *ReviewDocumentFlow* service (annotated by *@ImplementationRef*), which implements *DocumentFlow* contract.  
+The service should implement our scenario.
+
+```
+@Slf4j
+@ImplementationRef
+public class ReviewDocumentFlow implements DocumentFlow, UploadServiceCallback {
+    @Autowired
+    private UseCaseManager useCaseManager;
+
+    @Autowired
+    private UploadService uploadService;
+
+    @Autowired
+    private ReviewService reviewService;
+
+    @Override
+    public void run(Long caseId) {
+        DocumentCase documentCase = useCaseManager.getUseCase(caseId, DocumentCase.class);
+        log.info("started case [caseId={}]", documentCase.getCaseId());
+        useCaseManager.saveUseCase(documentCase);
+        //
+        documentCase.setPageUrl("page-" + UUID.randomUUID().toString());
+        useCaseManager.saveUseCase(documentCase);
+        //
+        log.info("sending internal-publish request [documentId={}, pageUrl={}]", //
+                documentCase.getDocumentId(), documentCase.getPageUrl());
+        uploadService.uploadPage(documentCase.getPageUrl(), "...");
+    }
+
+    @Override
+    public void pageUploaded(@IdRef String pageUrlAsCaseId, int pageState, String message) {
+        DocumentCase documentCase = useCaseManager.getUseCase(pageUrlAsCaseId, DocumentCase.class);
+        log.info("received internal-publish response [documentId={}, pageUrl={}, pageState={}]", //
+                documentCase.getDocumentId(), documentCase.getPageUrl(), pageState);
+        //
+        log.info("sending internal-review request [documentId={}, pageUrl={}]", //
+                documentCase.getDocumentId(), documentCase.getPageUrl());
+        reviewService.reviewPage(documentCase.getPageUrl());
+    }
+
+    @Override
+    public void pageReviewed(@IdRef String pageUrlAsCaseId, int score, String message) {
+        DocumentCase documentCase = useCaseManager.getUseCase(pageUrlAsCaseId, DocumentCase.class);
+        log.info("received internal-review response [documentId={}, pageUrl={}, score={}]", //
+                documentCase.getDocumentId(), documentCase.getPageUrl(), score);
+        //
+        documentCase.setClosed(true);
+        useCaseManager.saveUseCase(documentCase);
+        //
+        log.info("finished case [caseId={}]", documentCase.getCaseId());
+    }
+}
+```
+
+# Configuration
+
+In *application.properties* we will setup connection to database and we will also specify,  
+that *spring-boot* should automatically create the database schema:
+
+```
+# Log Patterns
+logging.pattern.console= %d{HH:mm:ss} [%10.10thread][%-5level] %msg%n
+
+# Database Connection
+spring.datasource.url=jdbc:mariadb://localhost:3306/corecasedb?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=123456
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+
+# Database Migration
+spring.jpa.generate-ddl=true
+```
