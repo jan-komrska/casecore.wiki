@@ -5,9 +5,9 @@ More information can be found in [test-application](https://github.com/jan-komrs
 # Scenario
 
 Trigger:
-- the client will start the build
+- the client will start the project build
 
 Main flow:
-- the build will execute compilation of project classes
+- the build will compile project source code
 - the build will package the compiled code into distributable format
 - the build will copy the package into the shared repository
