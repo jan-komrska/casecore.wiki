@@ -158,3 +158,45 @@ spring.jpa.generate-ddl=true
 
 And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
+
+```
+@Import(CoreCaseConfiguration.class)
+@CaseCoreScan("org.minutetask.tstapp")
+@EnableAsync
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+
+    //
+
+    @Lazy
+    @Autowired
+    private Application self;
+
+    @Autowired
+    private ConfigurableApplicationContext applicationContext;
+
+    @Autowired
+    private UseCaseManager useCaseManager;
+
+    @Autowired
+    private BuildFlow buildFlow;
+
+    @Bean
+    public CommandLineRunner commandLineRunner() {
+        return args -> {
+            BuildCase buildCase = new BuildCase();
+            buildCase.setProjectId(2001l);
+            buildCase.setFlow(BuildFlowImpl.class);
+            buildCase = useCaseManager.saveUseCase(buildCase);
+            //
+            buildFlow.run(buildCase.getCaseId(), null);
+            //
+            Thread.sleep(40000);
+            applicationContext.close();
+        };
+    }
+}
+```
