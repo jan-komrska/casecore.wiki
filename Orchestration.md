@@ -1,4 +1,20 @@
-![Publish Document Use-Case](images/publish-document-usecase.png)
+In this example we will discuss, how to orchestrate several micro-services.
+
+More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
+
+# Scenario
 
 ![Review Document Use-Case](images/review-document-usecase.png)
 
+Trigger:
+- the client will start the flow to review the document
+
+Main flow:
+- the flow will generate temporary pageUrl
+- the flow will send request to upload the document to pageUrl to UploadService
+- once UploadService will finish the upload,  
+  it will notify the flow using the callback (pageUploaded)
+- then the flow will send request to review the published document to ReviewService
+- once ReviewService will collect feedback from reviewers,  
+  it will notify the flow using the callback (pageReviewer)
+- finally the flow is finished and it can be closed
