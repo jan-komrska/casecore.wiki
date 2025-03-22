@@ -72,7 +72,7 @@ public class BuildCase {
 # Service
 
 Then we will create *BuildFlowImpl* service (annotated by *@ImplementationRef*), which implements *BuildFlow* contract.  
-The service will implement our scenario. Additionally we will simulate the exception during the first execution  
+The service should implement our scenario. Additionally we will simulate the exception during the first execution  
 of methods *packageProject* and *deployProject*. These methods should be automatically retried.
 
 ```
@@ -158,6 +158,8 @@ spring.jpa.generate-ddl=true
 
 And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
+
+In the application we will create *buildCase* and then we will send run *buildFlow*.
 
 ```
 @Import(CoreCaseConfiguration.class)
