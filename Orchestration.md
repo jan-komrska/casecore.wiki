@@ -19,3 +19,67 @@ Main flow:
 - once *ReviewServic*e will collect feedback from reviewers,  
   it will notify the *flow* using the callback (*pageReviewed*)
 - finally the *flow* is finished and it can be closed
+
+# UploadService
+First we will create *UploadService* together with *UploadServiceCallback*.
+
+```
+@ContractRef
+public interface UploadServiceCallback {
+    default public void pageUploaded(@KeyRef String pageUrl, int pageState, String message) {
+        throw new UnsupportedOperationException();
+    }
+}
+
+@Slf4j
+@Service
+public class UploadService {
+    @Autowired
+    private UploadServiceCallback callback;
+
+    @Async
+    public void uploadPage(String pageUrl, String pageContent) {
+        log.info("upload of page {} started", pageUrl);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException ex) {
+            // DO NOTHING
+        }
+        log.info("upload of page {} finished", pageUrl);
+        //
+        callback.pageUploaded(pageUrl, 0, "OK");
+    }
+}
+```
+
+# ReviewService
+Then we will create *ReviewService* together with *ReviewServiceCallback*.
+
+```
+@ContractRef
+public interface ReviewServiceCallback {
+    default public void pageReviewed(@KeyRef String pageUrl, int score, String message) {
+        throw new UnsupportedOperationException();
+    }
+}
+
+@Slf4j
+@Service
+public class ReviewService {
+    @Autowired
+    private ReviewServiceCallback callback;
+
+    @Async
+    public void reviewPage(@KeyRef String pageUrl) {
+        log.info("review of page {} started", pageUrl);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException ex) {
+            // DO NOTHING
+        }
+        log.info("review of page {} finished", pageUrl);
+        //
+        callback.pageReviewed(pageUrl, 10, "Great page!");
+    }
+}
+```
