@@ -10,11 +10,11 @@ Trigger:
 - the client will start the flow to review the document
 
 Main flow:
-- the flow will generate temporary pageUrl
-- the flow will send request to upload the document to pageUrl to UploadService
-- once UploadService will finish the upload,  
-  it will notify the flow using the callback (pageUploaded)
-- then the flow will send request to review the published document to ReviewService
-- once ReviewService will collect feedback from reviewers,  
-  it will notify the flow using the callback (pageReviewer)
-- finally the flow is finished and it can be closed
+- the *flow* will generate temporary *pageUrl*
+- the *flow* will send request to upload the document to *pageUrl* to *UploadService*
+- once *UploadService* will publish the page,  
+  it will notify the *flow* using the callback (*pageUploaded*)
+- then the *flow* will send request to review the published document to *ReviewService*
+- once *ReviewServic*e will collect feedback from reviewers,  
+  it will notify the *flow* using the callback (*pageReviewed*)
+- finally the *flow* is finished and it can be closed
