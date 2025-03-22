@@ -68,3 +68,68 @@ public class BuildCase {
     private Class<? extends BuildFlow> flow;
 }
 ```
+
+# Service
+
+Then we will create *BuildFlowImpl* service, which implement *BuildFlow* contract (annotated by *@ImplementationRef*).
+
+```
+@Slf4j
+@ImplementationRef
+public class BuildFlowImpl implements BuildFlow {
+    @Autowired
+    private UseCaseManager useCaseManager;
+
+    @Lazy
+    @Autowired
+    private BuildFlow buildFlow;
+
+    @Override
+    public void run(Long caseId, ActionContext actionContext) {
+        BuildCase buildCase = useCaseManager.getUseCase(caseId, BuildCase.class);
+        log.info("build started [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        //
+        log.info("sending compileProject request [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        buildFlow.compileProject(caseId, null);
+    }
+
+    @Override
+    public void compileProject(Long caseId, ActionContext actionContext) {
+        BuildCase buildCase = useCaseManager.getUseCase(caseId, BuildCase.class);
+        log.info("compiling project [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        //
+        log.info("sending packageProject request [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        buildFlow.packageProject(caseId, null);
+    }
+
+    @Override
+    public void packageProject(Long caseId, ActionContext actionContext) {
+        BuildCase buildCase = useCaseManager.getUseCase(caseId, BuildCase.class);
+        log.info("package project [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        //
+        if (actionContext.getRetryCount() == 0) {
+            actionContext.setRetryOnFailureDelay(10);
+            throw new IllegalStateException();
+        }
+        //
+        log.info("sending deployProject request [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        buildFlow.deployProject(caseId, null);
+    }
+
+    @Override
+    public void deployProject(Long caseId, ActionContext actionContext) {
+        BuildCase buildCase = useCaseManager.getUseCase(caseId, BuildCase.class);
+        log.info("deploying project [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+        //
+        if (actionContext.getRetryCount() == 0) {
+            actionContext.setRetryOnFailureDelay(10);
+            throw new IllegalStateException();
+        }
+        //
+        buildCase.setClosed(true);
+        useCaseManager.saveUseCase(buildCase);
+        //
+        log.info("build finished [caseId={}, projectId={}]", buildCase.getCaseId(), buildCase.getProjectId());
+    }
+}
+```
