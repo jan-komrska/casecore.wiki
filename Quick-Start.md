@@ -1,4 +1,4 @@
-In this *"Hello World"* example we will create a set of services to use a proper greeting for the specified person.
+In this *"Hello World"* example we will create a set of services to use a correct greeting for the specified person.
 
 More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
@@ -15,10 +15,33 @@ public interface PersonFlow {
 }
 ```
 
+# Case
+
+Then we will create *PersonCase*. The case is persistent entity. In addition to standard parameters it can contain  
+keys and services. Keys are used to identify the case (annotation *@KeyRef*). Services specify, which implementation  
+of the contract is used by the case (annotation *@ServiceRef*).
+
+```
+@AllArgsConstructor
+@Getter
+@Setter
+@ToString
+public class PersonCase {
+    @IdRef
+    private Long caseId;
+
+    @KeyRef("person.name")
+    private String name;
+
+    @ServiceRef(PersonFlow.class)
+    private Class<? extends PersonFlow> flow;
+}
+```
+
 # Service
 
 Then we will create two services, which implements *PersonFlow* contract. These services  
-should be annotated by *@ImplementationRef* and they will be excluded from autowiring. 
+should be annotated by *@ImplementationRef* and they will be excluded from autowiring.
 
 ```
 @Slf4j
@@ -40,30 +63,8 @@ public class KingFlow implements PersonFlow {
 }
 ```
 
-# Case
-
-After that we will create *PersonCase*. The case is persistent entity. In addition to standard parameters  
-it can contain keys and services. Keys are used to identify the case (parameters with annotation *@KeyRef*).  
-Services specify, which implementation of the contract is used by the case (parameters with annotation *@ServiceRef*).
-
-```
-@AllArgsConstructor
-@Getter
-@Setter
-@ToString
-public class PersonCase {
-    @IdRef
-    private Long caseId;
-
-    @KeyRef("person.name")
-    private String name;
-
-    @ServiceRef(PersonFlow.class)
-    private Class<? extends PersonFlow> flow;
-}
-```
-
 # Configuration
+
 In *application.properties* we will setup connection to database and we will also specify,  
 that *spring-boot* should automatically create the database schema:
 
