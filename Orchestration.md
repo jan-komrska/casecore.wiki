@@ -7,7 +7,7 @@ More information can be found in [test-application](https://github.com/jan-komrs
 ![Review Document Use-Case](images/review-document-usecase.png)
 
 Trigger:
-- the client will start the flow to review the document
+- the client will start *ReviewDocumentFlow*
 
 Main flow:
 - the *flow* will generate temporary *pageUrl*
