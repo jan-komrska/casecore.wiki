@@ -135,6 +135,7 @@ public class BuildFlowImpl implements BuildFlow {
     }
 }
 ```
+
 # Configuration
 
 In *application.properties* we will setup connection to database and we will also specify,  
