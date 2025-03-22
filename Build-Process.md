@@ -135,3 +135,26 @@ public class BuildFlowImpl implements BuildFlow {
     }
 }
 ```
+# Configuration
+
+In *application.properties* we will setup connection to database and we will also specify,  
+that *spring-boot* should automatically create the database schema:
+
+```
+# Log Patterns
+logging.pattern.console= %d{HH:mm:ss} [%10.10thread][%-5level] %msg%n
+
+# Database Connection
+spring.datasource.url=jdbc:mariadb://localhost:3306/corecasedb?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=123456
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+
+# Database Migration
+spring.jpa.generate-ddl=true
+```
+
+# Application
+
+And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
+and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
