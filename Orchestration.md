@@ -90,3 +90,45 @@ public class ReviewService {
     }
 }
 ```
+
+# Contract
+
+First we will create *DocumentFlow* contract (it should be annotated by *@ContractRef*).  
+The contract will extend *UploadServiceCallback* and *ReviewServiceCallback* contracts.
+
+```
+@ContractRef(primary = false)
+public interface DocumentFlow extends UploadServiceCallback, ReviewServiceCallback {
+    public void run(@IdRef Long caseId);
+}
+```
+
+# Case
+
+Then we will create *DocumentCase* with following attributes:
+- *caseId*: &nbsp;&nbsp;internal id of the case
+- *closed*: &nbsp;&nbsp;information, if case was closed
+- *documentId*: &nbsp;&nbsp;id of document, which should be reviewed
+- *pageUrl*: &nbsp;&nbsp;URL of published document
+- *flow*: &nbsp;&nbsp;the service assigned to the case
+
+```
+@Getter
+@Setter
+@ToString
+public class DocumentCase {
+    @IdRef
+    private Long caseId;
+
+    @ClosedRef
+    private boolean closed;
+
+    private Long documentId;
+
+    @KeyRef
+    private String pageUrl;
+
+    @ServiceRef(DocumentFlow.class)
+    private Class<? extends DocumentFlow> flow;
+}
+```
