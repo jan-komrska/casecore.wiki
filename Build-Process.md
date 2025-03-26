@@ -4,6 +4,8 @@ More information can be found in [test-application](https://github.com/jan-komrs
 
 # Scenario
 
+![Build Project Flow](images/build-project-flow.png)
+
 Trigger:
 - the client will start the project build
 
