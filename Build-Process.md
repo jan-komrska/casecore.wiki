@@ -91,6 +91,16 @@ with business logic (in our case it will log the message). Finally the method wi
 Additionally in methods *packageProject* and *deployProject* we will simulate the exception during the first execution.  
 These methods should be automatically retried after time specified by *actionContext.retryOnFailureDelay* (in seconds).
 
+The library will store information about the executed method using *UseCaseActionEntity* (table *cc_usecaseaction*).  
+Again system attributes are mapped directly to entity attributes and exposed to the developer using *ActionContext*,  
+the rest of attributes is serialized as *JSON* in *useCaseActionEntity.data*.
+
+*CaseCore* schema:
+
+![Use-Case DB Schema](images/casecore-dbschema-2.png)
+
+*BuildFlowImpl* source:
+
 ```
 @Slf4j
 @ImplementationRef
