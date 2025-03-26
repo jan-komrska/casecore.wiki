@@ -47,9 +47,19 @@ public interface BuildFlow {
 
 Then we will create *BuildCase* with following attributes:
 - *caseId*: &nbsp;&nbsp;internal id of the case
-- *closed*: &nbsp;&nbsp;information, if case was closed
+- *closed*: &nbsp;&nbsp;information, if the case was closed
 - *projectId*: &nbsp;&nbsp;id of project, which should be build
 - *flow*: &nbsp;&nbsp;the service assigned to the case
+
+The library will store the case in database using *UseCaseEntity* (table *cc_usecase*).  
+The system attributes (*caseId*, *closed*) are mapped directly to entity attributes,  
+the rest of attributes is serialized as *JSON* in *useCaseEntity.data*.
+
+*CaseCore* schema:
+
+![Use-Case DB Schema](images/casecore-dbschema-1.png)
+
+*BuildCase* source:
 
 ```
 @Getter
