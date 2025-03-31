@@ -1,5 +1,5 @@
-In this example we will create a simple process to review the document.  
-The process will orchestrate two micro-services (*UploadService* and *ReviewService*).
+In this example we will describe, how to implement a simple process to review the document.  
+The process will orchestrate two services (*UploadService* and *ReviewService*).
 
 More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
@@ -20,14 +20,19 @@ Main flow:
   it will notify the *flow* using the callback (*pageReviewed*)
 - finally the *flow* is finished and it can be closed
 
-# UploadService (Mock)
+# Design
+
+Now we can start to implement a process with help of *spring-boot* and *casecore* library.
+
+## UploadService (Mock)
 First we will create *UploadService* together with *UploadServiceCallback*.
 
 *UploadService* will be standard *spring-boot* service, which will accept the request  
 and after some delay it will invoke the callback.
 
-*UploadServiceCallback* will be contract (annotated by *@ContractRef*). It will dispatch  
-any incoming request to the proper case based on *pageUrl* (see annotation *@KeyRef*).
+*UploadServiceCallback* will be an interface annotated by *@ContractRef*. The library will create  
+an extension point from it. This extension point will be injected into *UploadService* and used  
+to dispatch the callback to the proper case based on *@KeyRef* parameter (in our case *pageUrl*).
 
 ```
 @ContractRef
@@ -58,7 +63,7 @@ public class UploadService {
 }
 ```
 
-# ReviewService (Mock)
+## ReviewService (Mock)
 Then we will create *ReviewService* together with *ReviewServiceCallback*.  
 The design will be similar to *UploadService(Callback).*
 
@@ -91,7 +96,7 @@ public class ReviewService {
 }
 ```
 
-# Contract
+## Contract
 
 First we will create *DocumentFlow* contract (it should be annotated by *@ContractRef*).  
 The contract will extend *UploadServiceCallback* and *ReviewServiceCallback* contracts.
@@ -103,7 +108,7 @@ public interface DocumentFlow extends UploadServiceCallback, ReviewServiceCallba
 }
 ```
 
-# Case
+## Case
 
 Then we will create *DocumentCase* with following attributes:
 - *caseId*: &nbsp;&nbsp;internal id of the case
@@ -133,7 +138,7 @@ public class DocumentCase {
 }
 ```
 
-# Service
+## Service
 
 Then we will create *ReviewDocumentFlow* service, which implements *DocumentFlow* contract.  
 The service (annotated by *@ImplementationRef*) should implement our scenario.
@@ -190,7 +195,7 @@ public class ReviewDocumentFlow implements DocumentFlow, UploadServiceCallback {
 }
 ```
 
-# Configuration
+## Configuration
 
 In *application.properties* we will setup connection to database and we will also specify,  
 that *spring-boot* should automatically create the database schema:
@@ -209,7 +214,7 @@ spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
 spring.jpa.generate-ddl=true
 ```
 
-# Application
+## Application
 
 And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
