@@ -32,7 +32,8 @@ and after some delay it will invoke the callback.
 
 *UploadServiceCallback* will be an interface annotated by *@ContractRef*. The library will create  
 an extension point from it. This extension point will be injected into *UploadService* and used  
-to dispatch the callback to the proper case based on *@KeyRef* parameter (in our case *pageUrl*).
+to dispatch the callback to the proper case based on *@KeyRef* parameter (in our case *pageUrl*).  
+Additionally we can use Annotation *@MethodRef* to specify parameters of the method.
 
 ```
 @ContractRef
