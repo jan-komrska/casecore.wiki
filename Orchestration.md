@@ -117,6 +117,12 @@ Then we will create *DocumentCase* with following attributes:
 - *pageUrl*: &nbsp;&nbsp;URL of published document
 - *flow*: &nbsp;&nbsp;the service assigned to the case
 
+*CaseCore* schema:
+
+![Use-Case DB Schema](images/casecore-dbschema-1.png)
+
+*BuildCase* source:
+
 ```
 @Getter
 @Setter
