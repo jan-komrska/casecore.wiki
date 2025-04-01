@@ -187,7 +187,7 @@ And finally we will create *spring-boot* application. The application should *@I
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
 
 In the application we will create *buildCase* and we will set its flow to *BuildFlowImpl*. Then we will store *buildCase*  
-to the database using *useCaseManager* and finally then we will run *buildFlow*.
+to the database using *useCaseManager* and finally we will run *buildFlow*.
 
 ```
 @Import(CoreCaseConfiguration.class)
