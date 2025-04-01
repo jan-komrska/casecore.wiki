@@ -250,7 +250,7 @@ and it should specify, which packages should be scanned by *@CaseCoreScan("org.m
 
 
 In the application we will create *documentCase* and we will set its flow to *ReviewDocumentFlow*. Then we will  
-store *documentCase* in the database using *useCaseManager* and finally then we will run *documentFlow*.
+store *documentCase* in the database using *useCaseManager* and finally we will run *documentFlow*.
 
 ```
 @Slf4j
