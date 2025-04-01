@@ -124,6 +124,10 @@ Then we will create *DocumentCase* with following attributes:
 - *pageUrl*: &nbsp;&nbsp;URL of published document
 - *flow*: &nbsp;&nbsp;the service assigned to the case
 
+The library will store the case in database using *UseCaseEntity* (table *cc_usecase*).  
+The system attributes (*caseId*, *closed*) are mapped directly to entity attributes,  
+the rest of attributes is serialized as *JSON* in *useCaseEntity.data*.
+
 *CaseCore* schema:
 
 ![Use-Case DB Schema](images/casecore-dbschema-1.png)
