@@ -30,11 +30,11 @@ First we will create *UploadService* together with *UploadServiceCallback*.
 *UploadService* will be standard *spring-boot* service, which will accept the request  
 and after some delay it will invoke the callback.
 
-*UploadServiceCallback* will be an interface annotated by *@ContractRef*. The library will create  
-an extension point from it. This extension point will be injected into *UploadService* and used  
-to dispatch the callback to the proper case based on *@KeyRef* parameter (in our case *pageUrl*).  
-Additionally we can also use annotation *@MethodRef* to specify, that the method should be  
-asynchronous (with a specific task executor) or persistent.
+*UploadServiceCallback* will be an interface annotated by *@ContractRef* with method *pageUploaded*.  
+The library will create an extension point from it. This extension point will be injected into  
+*UploadService* and used to dispatch the callback to the proper case based on *@KeyRef* parameter  
+(in our case *pageUrl*). Additionally we can also use annotation *@MethodRef* to specify,  
+if the method should be asynchronous (with a specific task executor) or persistent.
 
 ```
 @ContractRef
@@ -102,8 +102,10 @@ public class ReviewService {
 
 ## Contract
 
-First we will create *DocumentFlow* contract (it should be annotated by *@ContractRef*).  
-The contract will extend *UploadServiceCallback* and *ReviewServiceCallback* contracts.
+First we will create *DocumentFlow* contract (annotated by *@ContractRef*). The contract will extend  
+*UploadServiceCallback* and *ReviewServiceCallback* contracts. Additionally it will specify method *run*  
+with parameter *caseId*, which will be used to find the case (annotation *@IdRef*). Again it is possible  
+to use annotation *@MethodRef* to make method asynchronous or persistent.
 
 ```
 @ContractRef(primary = false)
