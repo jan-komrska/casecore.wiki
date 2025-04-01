@@ -1,5 +1,5 @@
 In this example we will describe, how to implement a simple process to review the document.  
-The process will orchestrate two services (*UploadService* and *ReviewService*) using callbacks.
+The process will orchestrate two services (*UploadService* and *ReviewService*) with help of callbacks.
 
 More information can be found in [test-application](https://github.com/jan-komrska/casecore/blob/master/test-application/src/main/java/org/minutetask/tstapp/Application.java).
 
