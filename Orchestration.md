@@ -248,7 +248,9 @@ spring.jpa.generate-ddl=true
 And finally we will create *spring-boot* application. The application should *@Import(CoreCaseConfiguration.class)*  
 and it should specify, which packages should be scanned by *@CaseCoreScan("org.minutetask.tstapp")*.
 
-In the application we will create *documentCase(ReviewDocumentFlow)* and then we will run *documentFlow*.
+
+In the application we will create *documentCase* and we will set its flow to *ReviewDocumentFlow*. Then we will  
+store *documentCase* in the database using *useCaseManager* and finally then we will run *documentFlow*.
 
 ```
 @Slf4j
