@@ -105,7 +105,7 @@ public class ReviewService {
 First we will create *DocumentFlow* contract (annotated by *@ContractRef*). The contract will extend  
 *UploadServiceCallback* and *ReviewServiceCallback* contracts. Additionally it will specify method *run*  
 with parameter *caseId*, which will be used to find the case (annotation *@IdRef*). Again it is possible  
-to use annotation *@MethodRef* to make method asynchronous or persistent.
+to use annotation *@MethodRef* to make the method asynchronous or persistent.
 
 ```
 @ContractRef(primary = false)
