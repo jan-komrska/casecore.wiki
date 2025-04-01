@@ -33,11 +33,13 @@ and after some delay it will invoke the callback.
 *UploadServiceCallback* will be an interface annotated by *@ContractRef*. The library will create  
 an extension point from it. This extension point will be injected into *UploadService* and used  
 to dispatch the callback to the proper case based on *@KeyRef* parameter (in our case *pageUrl*).  
-We can also specify, if the method should be asynchronous or persistent using *@MethodRef* annotation.
+Additionally we can also use annotation *@MethodRef* to specify, that the method should be  
+asynchronous (with a specific task executor) or persistent.
 
 ```
 @ContractRef
 public interface UploadServiceCallback {
+    @MethodRef(async = false, persistent = false)
     default public void pageUploaded(@KeyRef String pageUrl, int pageState, String message) {
         throw new UnsupportedOperationException();
     }
@@ -71,6 +73,7 @@ The design will be similar to *UploadService(Callback).*
 ```
 @ContractRef
 public interface ReviewServiceCallback {
+    @MethodRef(async = false, persistent = false)
     default public void pageReviewed(@KeyRef String pageUrl, int score, String message) {
         throw new UnsupportedOperationException();
     }
@@ -105,6 +108,7 @@ The contract will extend *UploadServiceCallback* and *ReviewServiceCallback* con
 ```
 @ContractRef(primary = false)
 public interface DocumentFlow extends UploadServiceCallback, ReviewServiceCallback {
+    @MethodRef(async = false, persistent = false)
     public void run(@IdRef Long caseId);
 }
 ```
