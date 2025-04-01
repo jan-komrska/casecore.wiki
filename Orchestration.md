@@ -158,7 +158,17 @@ public class DocumentCase {
 ## Service
 
 Then we will create *ReviewDocumentFlow* service, which implements *DocumentFlow* contract.  
-The service (annotated by *@ImplementationRef*) should implement our scenario.
+The service (annotated by *@ImplementationRef*) should implement our scenario:
+- method *run*
+  - it will obtain *documentCase* using *useCaseManager*
+  - it will generate *pageUrl*, which will be used as alternate key
+  - it will invoke *uploadService*
+- method *pageUploaded*
+  - it will obtain *documentCase* using *useCaseManager*
+  - it will invoke *reviewService*
+- method *pageReviewed*
+  - it will obtain *documentCase* using *useCaseManager*
+  - it will close the case
 
 ```
 @Slf4j
